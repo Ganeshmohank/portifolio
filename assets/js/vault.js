@@ -42,12 +42,16 @@ export function initVault({ reduced }) {
   gsap.set(door, { rotationY: -118 });
   gsap.set(bolts, { attr: { x: 290 } });
 
+  // On desktop the vault is sticky, and ScrollTrigger mis-measures sticky elements, so the
+  // scroll positions are keyed to its section instead.
+  const section = vault.closest('section');
+
   // It fades up on arrival, still open.
   gsap.fromTo(vault, { autoAlpha: 0, y: 40 }, {
     autoAlpha: 1,
     y: 0,
     ease: 'none',
-    scrollTrigger: { trigger: vault, start: 'top 100%', end: 'top 75%', scrub: 0.4 },
+    scrollTrigger: { trigger: section, start: 'top 90%', end: 'top 55%', scrub: 0.4 },
   });
 
   // The lock runs on its own clock, the instant the door is shut: a thud, the wheel spins,
@@ -60,7 +64,7 @@ export function initVault({ reduced }) {
     .to(open, { opacity: 0, duration: 0.06, ease: 'none' }, 0.72)
     .to(locked, { opacity: 1, duration: 0.06, ease: 'none' }, 0.72);
 
-  // The door itself swings with the scroll, and is shut a little before the middle of the screen.
+  // The door itself swings with the scroll while the vault is frozen and the statement reads past.
   // The lock is keyed to the door as drawn, not the raw scroll, so it fires as it visibly shuts.
   let shut = false;
   gsap.to(door, {
@@ -73,6 +77,6 @@ export function initVault({ reduced }) {
       if (shut) lock.timeScale(1).play();
       else lock.timeScale(2.5).reverse();
     },
-    scrollTrigger: { trigger: vault, start: 'top 65%', end: 'top 30%', scrub: 0.4 },
+    scrollTrigger: { trigger: section, start: 'top 20%', end: 'center 45%', scrub: 0.4 },
   });
 }

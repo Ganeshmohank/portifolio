@@ -65,7 +65,9 @@ export function initVidrona({ reduced }) {
 
   const tl = gsap.timeline({
     defaults: { ease: 'power2.out' },
-    scrollTrigger: { trigger: host, start: 'top 95%', end: 'center 50%', scrub: 0.6 },
+    // Keyed to the section, not the art: on desktop the art is sticky, which ScrollTrigger
+    // mis-measures. The towers finish building while they are frozen in place.
+    scrollTrigger: { trigger: host.closest('section'), start: 'top 85%', end: 'center 50%', scrub: 0.6 },
   });
   tl.to(host, { autoAlpha: 1, y: 0, duration: 0.5 }, 0)
     .to(towerEls, { scaleY: 1, duration: 0.6, stagger: 0.15 }, 0.2)

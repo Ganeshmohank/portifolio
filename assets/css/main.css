@@ -150,7 +150,7 @@ p { margin: 0; }
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
-  padding: 0.9rem var(--gutter);
+  padding: 0.35rem var(--gutter);
   transition: transform 280ms var(--ease-out), background-color 200ms ease;
 }
 
@@ -158,17 +158,22 @@ p { margin: 0; }
 .bar.is-hidden { transform: translateY(-100%); }
 .bar:focus-within { transform: none; }
 
-.bar a { text-decoration: none; }
+/* Every bar link is a full 44px tap target; the extra height is invisible padding. */
+.bar a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; }
 .bar-name { font-weight: 700; white-space: nowrap; }
 .bar nav { display: flex; align-items: center; gap: clamp(0.8rem, 2vw, 2rem); }
 
+/* The gold block keeps its compact look; an invisible ring takes the tap target to 44px. */
 .bar-cta {
+  position: relative;
+  min-height: 0 !important;
   padding: 0.35em 0.85em;
   background: var(--accent);
   color: var(--on-accent);
   font-weight: 700;
   transition: transform 160ms var(--ease-out);
 }
+.bar-cta::before { content: ""; position: absolute; inset: -0.4rem -0.25rem; }
 @media (hover: hover) { .bar-cta:hover { color: var(--on-accent); } }
 .bar-cta:active { transform: scale(0.97); }
 
@@ -532,6 +537,7 @@ p { margin: 0; }
 }
 
 .contact-foot ul { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; list-style: none; margin: 0; padding: 0; }
+.contact-foot ul a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 
 /* A small credit, centred under everything else. The mark takes the footer's ink colour. */
 .built-with { margin: clamp(2.5rem, 5vw, 4rem) 0 0; text-align: center; font-weight: 600; }
@@ -553,8 +559,8 @@ p { margin: 0; }
 }
 
 @media (max-width: 720px) {
-  .bar-name { display: none; }
-  .bar { justify-content: flex-end; padding-block: 0.7rem; }
+  .bar .bar-name { display: none; }
+  .bar { justify-content: flex-end; padding-block: 0.2rem; }
   .bar nav { width: 100%; justify-content: space-between; gap: 0.5rem; }
   .bar a { font-size: 0.95rem; }
 
@@ -652,7 +658,7 @@ main > section:not(.hero) { position: relative; z-index: 2; }
 
 .ask-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
 .chip {
-  min-height: 2.5rem;
+  min-height: 2.75rem;
   padding: 0.35em 0.8em;
   border: 0;
   background: var(--step);
@@ -1245,6 +1251,8 @@ main { overflow-x: clip; }
 /* NatWest: a vault door, drawn in vectors, that locks as you scroll past. */
 .has-art { display: grid; grid-template-columns: minmax(0, 44rem) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
 .has-art .job { min-height: 0; padding-bottom: 2rem; }
+/* NatWest and Vidrona get the same breathing room above them as the PANW and ServiceNow scenes. */
+.work.has-art { padding-top: var(--section-gap); }
 /* Sits beside the statement, its base level with the paper's foot. */
 .vault { align-self: end; justify-self: center; width: min(100%, 24rem); margin-bottom: 2rem; }
 .vault { position: relative; perspective: 1100px; }
@@ -1281,6 +1289,19 @@ main { overflow-x: clip; }
 @media (max-width: 900px) {
   .has-art { grid-template-columns: minmax(0, 1fr); }
   .vault { position: relative; top: auto; order: -1; width: min(70%, 18rem); margin: 0 0 1rem; justify-self: start; }
+}
+
+/*
+ * Desktop: the art freezes in the middle of the screen while its story scrolls past, and only
+ * lets go once the text has gone off the top. Then the next company comes in. The text column
+ * gets extra room underneath so the release happens after the last line has left the screen:
+ * the art lets go when the column's bottom meets the art's bottom (50svh + half its height).
+ */
+@media (min-width: 901px) {
+  .has-art .job { padding-bottom: calc(50svh + 5rem); }
+  .has-art .vault, .has-art .grid-art { position: sticky; align-self: start; margin-bottom: 0; }
+  .has-art .vault { top: calc(50svh - 11rem); }
+  .has-art .grid-art { top: calc(50svh - 11.5rem); }
 }
 
 /* Vidrona: transmission towers and the power lines strung between them. */

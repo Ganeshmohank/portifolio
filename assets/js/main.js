@@ -1,4 +1,4 @@
-import { GENESIS, layerColors, phenotype } from './genetics.js';
+import { GENESIS, constrain, layerColors, phenotype } from './genetics.js';
 import { createField } from './field.js';
 import { initAsk } from './ask-ui.js';
 import { initCyber } from './cyber.js';
@@ -464,8 +464,10 @@ function initMotion(field, stage, onSectionChange) {
     gsap.to('.hero-foot', { yPercent: 60, opacity: 0, ease: 'none', scrollTrigger: { ...heroExit, end: '60% top' } });
 
     // Statement: words light up as they are read.
-    const statement = SplitText.create('[data-statement]', { type: 'words', aria: 'auto' });
-    gsap.fromTo(statement.words, { opacity: 0.16 }, {
+    // aria 'none': the words stay plain text for screen readers (an aria-label on a <p> is
+    // not allowed). Unlit words start at 0.5 so they still pass 4.5:1 before they light up.
+    const statement = SplitText.create('[data-statement]', { type: 'words', aria: 'none' });
+    gsap.fromTo(statement.words, { opacity: 0.5 }, {
       opacity: 1,
       ease: 'none',
       stagger: 0.1,
@@ -625,7 +627,7 @@ function renderLegend() {
 async function main() {
   const doc = await loadGenome();
   const field = makeField();
-  const stage = await makeStage();
+  let stage = null;
   const wide = () => window.innerWidth >= 900;
 
   const apply = (genes) => {
@@ -641,7 +643,13 @@ async function main() {
     if (stage) stage.setGenes({ ...p, layers, topics });
   };
 
-  apply(doc?.genes ?? GENESIS);
+  // Constrained here too, so a genome written before the signature bands existed
+  // still renders in the site's own colours. Applied before the 3D stage loads,
+  // so the page's colours never wait on three.js.
+  const genes = constrain(doc?.genes ?? GENESIS);
+  apply(genes);
+  stage = await makeStage();
+  if (stage) apply(genes);
 
   let clusters = [];
   if (doc) {

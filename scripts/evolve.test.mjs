@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
-  GENESIS, GENE_NAMES, PALETTES, contrastRatio, evolve, fitness, layerColors, phenotype, step, summarize,
+  GENESIS, GENE_NAMES, PALETTES, SIGNATURE, constrain, contrastRatio, evolve, fitness, layerColors, phenotype, step, summarize,
 } from '../assets/js/genetics.js';
 
 const DAY = 86400000;
@@ -69,6 +69,38 @@ test('every evolved generation stays readable and off the overused violet and te
     assert.ok(hue <= 160 || (hue >= 225 && hue <= 250) || hue >= 325, `accent hue ${hue}, generation ${i}`);
     const second = (hue + 30 + doc.genes.spread * 130) % 360;
     assert.ok(second <= 250 || second >= 325, `secondary hue ${second}, generation ${i}`);
+  }
+});
+
+test('colour genes stay inside the signature bands across a long lineage', () => {
+  let doc = step(null, REPOS, NOW);
+  for (let i = 1; i <= 60; i++) {
+    doc = step(doc, REPOS, NOW + i * 8 * DAY);
+    for (const [name, [lo, hi]] of Object.entries(SIGNATURE)) {
+      assert.ok(doc.genes[name] >= lo && doc.genes[name] <= hi, `${name}=${doc.genes[name]}, generation ${i}`);
+    }
+  }
+});
+
+test('an out-of-band genome from before the signature snaps back on the next generation', () => {
+  const doc = step(null, REPOS, NOW);
+  const stray = { ...doc, genes: { ...doc.genes, hue: 0.995, spread: 0.874, lum: 0.915 } };
+  const next = step(stray, REPOS, NOW + 8 * DAY);
+  for (const [name, [lo, hi]] of Object.entries(SIGNATURE)) {
+    assert.ok(next.genes[name] >= lo && next.genes[name] <= hi, `${name}=${next.genes[name]}`);
+  }
+  const p = phenotype(constrain(stray.genes));
+  assert.ok(contrastRatio(p.accent, [10, 10, 9]) >= 7);
+});
+
+test('every corner of the signature stays readable and off the banned bands', () => {
+  for (const hue of SIGNATURE.hue) for (const spread of SIGNATURE.spread) for (const lum of SIGNATURE.lum) {
+    const genes = { ...GENESIS, hue, spread, lum };
+    const p = phenotype(genes);
+    assert.ok(contrastRatio(p.accent, [10, 10, 9]) >= 7, `accent ${hue}/${spread}/${lum}`);
+    assert.ok(contrastRatio(p.accent2, [10, 10, 9]) >= 4.5, `accent2 ${hue}/${spread}/${lum}`);
+    assert.equal(fitness(genes, { parent: genes, ancestors: [] }).parts.distinct, 1, `banned ${hue}/${spread}`);
+    for (const c of layerColors(genes, 7)) assert.ok(contrastRatio(c, [10, 10, 9]) >= 4.5, `layer ${hue}/${spread}/${lum}`);
   }
 });
 

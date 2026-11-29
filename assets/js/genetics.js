@@ -25,6 +25,36 @@ const BG = [10, 10, 9];
 
 const clamp01 = (v) => Math.min(1, Math.max(0, v));
 
+/**
+ * The signature: colour genes may only drift inside these bands, so the site stays
+ * recognisably the same brand (a gold accent with a blue secondary) while motion,
+ * grain and type keep evolving freely. Without it the accent wandered from gold to
+ * peach to pink in four generations. Hue <= 0.3 and spread <= 0.82 keep the
+ * secondary hue below 250deg, clear of the violet band.
+ */
+export const SIGNATURE = {
+  hue: [0.25, 0.3],
+  spread: [0.7, 0.82],
+  lum: [0.35, 0.65],
+};
+
+/** Pulls any genome (including older, out-of-band ones) into the signature bands. */
+export function constrain(g) {
+  const out = { ...g };
+  for (const [name, [lo, hi]] of Object.entries(SIGNATURE)) {
+    const v = out[name];
+    if (typeof v !== 'number' || (v >= lo && v <= hi)) continue;
+    if (name === 'hue') {
+      // Hue is a circle: snap to whichever edge is nearer the long way round too.
+      const dist = (a) => { const d = Math.abs(v - a) % 1; return Math.min(d, 1 - d); };
+      out.hue = dist(lo) <= dist(hi) ? lo : hi;
+    } else {
+      out[name] = Math.min(hi, Math.max(lo, v));
+    }
+  }
+  return out;
+}
+
 /** Seeded PRNG (mulberry32): the same input always evolves to the same result. */
 export function makeRng(seed) {
   let a = typeof seed === 'number' ? seed >>> 0 : hashString(String(seed));
@@ -206,7 +236,7 @@ export function mutate(g, rng, sigma = 0.07) {
     const v = g[name] + gaussian(rng) * sigma * jump;
     out[name] = name === 'hue' ? ((v % 1) + 1) % 1 : clamp01(v);
   }
-  return out;
+  return constrain(out);
 }
 
 export function crossover(a, b, rng) {
@@ -321,7 +351,7 @@ export function step(prev, repos, nowMs) {
   }
 
   const generation = (prev?.generation ?? 0) + 1;
-  const parent = prev?.genes ?? GENESIS;
+  const parent = constrain(prev?.genes ?? GENESIS);
   const lineage = prev?.lineage ?? [];
   const changed = prev ? changedRepos(prev.repos, repos) : [];
 
