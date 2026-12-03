@@ -1,1 +1,3 @@
 .DS_Store
+analytics/.wrangler/
+analytics/node_modules/

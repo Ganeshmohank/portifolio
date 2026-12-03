@@ -1,0 +1,12 @@
+name = "portfolio-analytics"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+ALLOWED_ORIGIN = "https://ganeshmohank.github.io"
+
+# After `npx wrangler d1 create portfolio-analytics`, paste the database_id here.
+[[d1_databases]]
+binding = "DB"
+database_name = "portfolio-analytics"
+database_id = "b9b724f2-8f97-4687-9162-6629205c4d8a"
