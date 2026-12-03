@@ -1,7 +1,7 @@
 // First-party visit tracker. Sends basic browser facts to the collector Worker
 // (see /analytics). No cookies, no permission prompts. IP and rough location
 // are added server-side. Does nothing until ENDPOINT is set.
-const ENDPOINT = 'https://portfolio-analytics.ganeshmohank.workers.dev/collect';
+const ENDPOINT = 'https://pf-hello.ganeshmohank.workers.dev/v';
 
 (function () {
   if (!ENDPOINT || navigator.doNotTrack === '1' || navigator.webdriver) return;

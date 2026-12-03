@@ -18,7 +18,7 @@ export default {
     const cors = { 'Access-Control-Allow-Origin': env.ALLOWED_ORIGIN, 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'content-type' };
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
 
-    if (req.method === 'POST' && url.pathname === '/collect') {
+    if (req.method === 'POST' && (url.pathname === '/v' || url.pathname === '/collect')) {
       const origin = req.headers.get('origin');
       if (origin && origin !== env.ALLOWED_ORIGIN) return new Response(null, { status: 403 });
       let d; try { d = JSON.parse(await req.text()); } catch { return new Response(null, { status: 400, headers: cors }); }
