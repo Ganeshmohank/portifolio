@@ -7,6 +7,7 @@ export const CORPUS = [
 
   { title: 'Palo Alto Networks role', href: '#work', text: 'Mohan is a Staff Software Engineer at Palo Alto Networks, in CyberArk R&D, working on Machine Identity Management since June 2026 in Santa Clara. This is his cybersecurity work: he helps secure machines, services and agents through their identities and certificates.' },
   { title: 'Machine identity work', href: '#work', text: 'He works on machine identity features end to end, from schema and backend APIs to the customer-facing UI, including granular access groups for least-privilege access, and audit logging.' },
+  { title: 'Certificate alerts', href: '#work', text: 'He works on certificate alerts: notifications that tell teams when a certificate is about to expire, has renewed, or was denied, so an expiry never becomes an outage.' },
 
   { title: 'ServiceNow role', href: '#servicenow', text: 'Mohan was a Software Engineer at ServiceNow from May 2025 to May 2026, on the internal AI platform for developer productivity. He shipped a RAG-powered support agent using an MCP tool server.' },
   { title: 'ServiceNow results', href: '#servicenow', text: 'The support agent resolved 2.6k recurring tickets, reaching 31% deflection and freeing 400 engineering hours a quarter.' },

@@ -72,7 +72,7 @@ function buildWorld() {
       </svg>
       <div class="cy-ledger"><div class="cy-ledger-head"><strong>Central audit log</strong></div><div class="cy-ledger-rows">${rowsHtml}</div></div>
     </div>
-    <div class="cy-note" data-note="notify"><h3>Notifications</h3><p>I work on notifications for certificate events.</p></div>
+    <div class="cy-note" data-note="notify"><h3>Certificate alerts</h3><p>I work on certificate alerts. They tell teams when a certificate is about to expire, has renewed, or was denied, so an expiry never becomes an outage.</p></div>
     <div class="alerts" data-alerts>${alerts}</div>
     <div class="cy-note" data-note="vsat"><h3>VSat</h3><p>I work on VSat, a satellite that discovers certificates on-prem.</p></div>
     <div class="vsat" data-vsat>
@@ -279,7 +279,7 @@ export function initCyber({ stage, viewHeight }) {
     }, at + 0.06);
   });
 
-  // Notifications drop in, newest on top.
+  // Certificate alerts drop in, newest on top.
   travel(stop[4], L.notifyCam, 4.0, 0.9);
   tl.to(qa('.alert'), { autoAlpha: 1, y: 0, duration: 0.18, stagger: 0.12, ease: 'power3.out' }, 4.55);
   tl.to(run, { d: stop[5], duration: 0.4, ease: 'none' }, 5.0);

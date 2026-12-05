@@ -8,11 +8,19 @@
   <link rel="canonical" href="https://ganeshmohank.github.io/portifolio/">
   <meta name="theme-color" content="#0a0a09">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Mohan Kancherla · Staff Software Engineer">
-  <meta property="og:description" content="Machine identity, RAG agents and distributed systems. A portfolio that evolves from its owner's public GitHub activity.">
+  <meta property="og:site_name" content="Mohan Kancherla">
+  <meta property="og:title" content="Mohan Kancherla · Staff Software Engineer, Machine Identity">
+  <meta property="og:description" content="Staff Software Engineer at Palo Alto Networks (CyberArk R&amp;D), working on machine identity. I also build RAG agents that hold up in production.">
   <meta property="og:url" content="https://ganeshmohank.github.io/portifolio/">
-  <meta property="og:image" content="https://ganeshmohank.github.io/portifolio/assets/images/og.jpg">
+  <meta property="og:image" content="https://ganeshmohank.github.io/portifolio/assets/images/og-card.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mohan Kancherla, Staff Software Engineer, Machine Identity at Palo Alto Networks">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mohan Kancherla · Staff Software Engineer, Machine Identity">
+  <meta name="twitter:description" content="Machine identity, certificates and RAG agents.">
+  <meta name="twitter:image" content="https://ganeshmohank.github.io/portifolio/assets/images/og-card.png">
   <link rel="icon" href="./assets/images/logo.ico" type="image/x-icon">
   <link rel="preload" href="./assets/fonts/anybody-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -79,15 +87,14 @@
     <section class="cyber" id="work">
       <div class="cyber-copy">
         <div class="cyber-head">
-          <h2 class="h-giant">Cybersecurity</h2>
+          <h2 class="h-giant">Machine Identity</h2>
           <h3 class="h-job">Palo Alto Networks</h3>
           <p class="job-role">Staff Software Engineer, Machine Identity Management. CyberArk R&amp;D, Santa Clara. June 2026 to present.</p>
-          <p class="job-lede">I work on machine identity management.</p>
         </div>
         <ol class="cyber-steps">
           <li><h3 class="h-job">Access groups</h3><p>I replaced all-or-nothing RBAC with granular access groups. Least privilege is now a shared layer that services enforce by default.</p></li>
           <li><h3 class="h-job">Audit trail</h3><p>I moved the platform's audit trail onto Palo Alto's central logging after the acquisition, one environment at a time, behind feature flags.</p></li>
-          <li><h3 class="h-job">Notifications</h3><p>I work on notifications for certificate events.</p></li>
+          <li><h3 class="h-job">Certificate alerts</h3><p>I work on certificate alerts. They tell teams when a certificate is about to expire, has renewed, or was denied, so an expiry never becomes an outage.</p></li>
           <li><h3 class="h-job">VSat</h3><p>I work on VSat, a satellite that discovers certificates on-prem.</p></li>
           <li><h3 class="h-job">Private CA</h3><p>I work on Private CA, certificates issued from your own root.</p></li>
         </ol>
@@ -317,43 +324,43 @@
 
       <ul class="rows" id="rows">
         <li data-rise><a class="row" href="https://github.com/Ganeshmohank/orbit" data-repo="orbit" data-hover-form="orbit">
-          <span class="row-name">Orbit</span><span class="row-text">Voice-driven system, first place at CalHacks 12.0</span><span class="row-meta" data-meta></span>
+          <span class="row-name">Orbit</span><span class="row-text">Voice-driven system, first place at CalHacks 12.0<span class="tags"><span class="tag">Voice</span><span class="tag">Hackathon winner</span></span></span><span class="row-meta" data-meta></span>
           <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12l8-8M5 4h7v7"/></svg></a></li>
         <li data-rise><a class="row" href="https://github.com/Ganeshmohank/Parallel-Kafka-Consumer" data-repo="Parallel-Kafka-Consumer" data-hover-form="lanes">
-          <span class="row-name">Parallel Kafka Consumer</span><span class="row-text">Built-in concurrency management on top of franz-go</span><span class="row-meta" data-meta></span>
+          <span class="row-name">Parallel Kafka Consumer</span><span class="row-text">Built-in concurrency management on top of franz-go<span class="tags"><span class="tag">Go</span><span class="tag">Kafka</span></span></span><span class="row-meta" data-meta></span>
           <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12l8-8M5 4h7v7"/></svg></a></li>
         <li data-rise><a class="row" href="https://github.com/Ganeshmohank/P2PFile" data-repo="P2PFile" data-hover-form="mesh">
-          <span class="row-name">P2PFile</span><span class="row-text">Decentralized, peer-to-peer content-addressable storage</span><span class="row-meta" data-meta></span>
+          <span class="row-name">P2PFile</span><span class="row-text">Decentralized, peer-to-peer content-addressable storage<span class="tags"><span class="tag">Peer-to-peer</span><span class="tag">Storage</span></span></span><span class="row-meta" data-meta></span>
           <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12l8-8M5 4h7v7"/></svg></a></li>
         <li data-rise><a class="row" href="https://github.com/Ganeshmohank/CMPE295B" data-repo="CMPE295B">
-          <span class="row-name">Meeting Intelligence</span><span class="row-text">Meeting ingestion, transcripts and action-item review, on FastAPI and React</span><span class="row-meta" data-meta></span>
+          <span class="row-name">Meeting Intelligence</span><span class="row-text">Meeting ingestion, transcripts and action-item review, on FastAPI and React<span class="tags"><span class="tag">LLMs</span><span class="tag">FastAPI</span><span class="tag">React</span></span></span><span class="row-meta" data-meta></span>
           <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12l8-8M5 4h7v7"/></svg></a></li>
         <li data-rise><a class="row" href="https://github.com/Ganeshmohank/S3Aws" data-repo="S3Aws">
-          <span class="row-name">S3 Plato</span><span class="row-text">S3 manager</span><span class="row-meta" data-meta></span>
+          <span class="row-name">S3 Plato</span><span class="row-text">S3 manager<span class="tags"><span class="tag">AWS S3</span></span></span><span class="row-meta" data-meta></span>
           <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12l8-8M5 4h7v7"/></svg></a></li>
         <li data-rise><a class="row" href="https://github.com/Ganeshmohank/DBMSChat" data-repo="DBMSChat">
-          <span class="row-name">StudyX</span><span class="row-text">Study chat bot</span><span class="row-meta" data-meta></span>
+          <span class="row-name">StudyX</span><span class="row-text">Study chat bot<span class="tags"><span class="tag">LLMs</span><span class="tag">Chat bot</span></span></span><span class="row-meta" data-meta></span>
           <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12l8-8M5 4h7v7"/></svg></a></li>
         <li data-rise><a class="row" href="https://github.com/Ganeshmohank/IChat" data-repo="IChat">
-          <span class="row-name">IChat</span><span class="row-text">Real-time chat and voice platform</span><span class="row-meta" data-meta></span>
+          <span class="row-name">IChat</span><span class="row-text">Real-time chat and voice platform<span class="tags"><span class="tag">Real-time</span><span class="tag">Voice</span></span></span><span class="row-meta" data-meta></span>
           <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12l8-8M5 4h7v7"/></svg></a></li>
         <li data-rise><a class="row" href="https://github.com/Ganeshmohank/ChatingSystem" data-repo="ChatingSystem">
-          <span class="row-name">CLI Chat</span><span class="row-text">A chat app for the terminal</span><span class="row-meta" data-meta></span>
+          <span class="row-name">CLI Chat</span><span class="row-text">A chat app for the terminal<span class="tags"><span class="tag">CLI</span><span class="tag">Chat</span></span></span><span class="row-meta" data-meta></span>
           <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12l8-8M5 4h7v7"/></svg></a></li>
         <li data-rise><a class="row" href="https://github.com/Ganeshmohank/LoanRepayment-APP" data-repo="LoanRepayment-APP">
-          <span class="row-name">Finance</span><span class="row-text">Visualise and plan EMIs, built for a NatWest hackathon</span><span class="row-meta" data-meta></span>
+          <span class="row-name">Finance</span><span class="row-text">Visualise and plan EMIs, built for a NatWest hackathon<span class="tags"><span class="tag">Finance</span><span class="tag">Hackathon</span></span></span><span class="row-meta" data-meta></span>
           <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12l8-8M5 4h7v7"/></svg></a></li>
         <li data-rise><a class="row" href="https://github.com/Ganeshmohank/ecommerce" data-repo="ecommerce">
-          <span class="row-name">Prodo</span><span class="row-text">Online platform for perfumes</span><span class="row-meta" data-meta></span>
+          <span class="row-name">Prodo</span><span class="row-text">Online platform for perfumes<span class="tags"><span class="tag">E-commerce</span></span></span><span class="row-meta" data-meta></span>
           <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12l8-8M5 4h7v7"/></svg></a></li>
         <li data-rise><a class="row" href="https://github.com/Ganeshmohank/EmployeeManagementSystemWithAngularAndSpringBoot" data-repo="EmployeeManagementSystemWithAngularAndSpringBoot">
-          <span class="row-name">Employee Management</span><span class="row-text">Manage your workforce, with Angular and Spring Boot</span><span class="row-meta" data-meta></span>
+          <span class="row-name">Employee Management</span><span class="row-text">Manage your workforce, with Angular and Spring Boot<span class="tags"><span class="tag">Angular</span><span class="tag">Spring Boot</span></span></span><span class="row-meta" data-meta></span>
           <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12l8-8M5 4h7v7"/></svg></a></li>
         <li data-rise><a class="row" href="https://github.com/Ganeshmohank/StockPredection" data-repo="StockPredection">
-          <span class="row-name">Stock Prediction</span><span class="row-text">Stock prediction application</span><span class="row-meta" data-meta></span>
+          <span class="row-name">Stock Prediction</span><span class="row-text">Stock prediction application<span class="tags"><span class="tag">Prediction</span></span></span><span class="row-meta" data-meta></span>
           <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12l8-8M5 4h7v7"/></svg></a></li>
         <li data-rise><a class="row" href="https://github.com/Ganeshmohank/HotelMania" data-repo="HotelMania">
-          <span class="row-name">Hotel Mania</span><span class="row-text">Hotel application</span><span class="row-meta" data-meta></span>
+          <span class="row-name">Hotel Mania</span><span class="row-text">Hotel application<span class="tags"><span class="tag">Web app</span></span></span><span class="row-meta" data-meta></span>
           <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12l8-8M5 4h7v7"/></svg></a></li>
       </ul>
 
@@ -365,6 +372,7 @@
       <article class="sketch">
         <div class="sketch-copy">
           <h3 class="h-sub" data-rise><a href="./casestudy1.html">Flit Taxi</a></h3>
+          <span class="tags" data-rise><span class="tag">Design</span><span class="tag">UX research</span><span class="tag">Usability testing</span></span>
           <p data-rise>How might we create an all-in-one taxi and delivery app that offers a commission-free model? I took it from research and user interviews to usability testing and a finished interface.</p>
           <p class="sketch-try" data-rise>Drag across the phone to go from my wireframe to the final screen.</p>
           <div class="sketch-screens" id="sketch-screens" role="group" aria-label="Choose a screen" data-rise>
@@ -392,11 +400,13 @@
         <article>
           <a class="design-img" data-reveal data-tilt href="https://www.figma.com/design/YYYy4e83nstiGOzktwGuR2/My-Designs?node-id=0-1&node-type=canvas&t=67uwKagcswKm7Qen-0" target="_blank" rel="noopener noreferrer"><img src="./assets/images/Intelli Analytics - Line - Tower.webp" width="1920" height="990" alt="Intelli Analytics dashboard for powerline and tower assets" loading="lazy" data-parallax></a>
           <h3 class="h-sub" data-rise>Design VNS</h3>
+          <span class="tags" data-rise><span class="tag">Design</span><span class="tag">Dashboard</span></span>
           <p data-rise>An energy asset management application that monitors and maintains powerlines and transmission energy.</p>
         </article>
         <article>
           <a class="design-img" data-reveal data-tilt href="https://www.figma.com/design/YYYy4e83nstiGOzktwGuR2/My-Designs?node-id=1-13732&node-type=canvas&t=67uwKagcswKm7Qen-0" target="_blank" rel="noopener noreferrer"><img src="./assets/images/Contact Info.webp" width="1512" height="982" alt="Chat application design showing a conversation and contact details" loading="lazy" data-parallax></a>
           <h3 class="h-sub" data-rise>Chat App</h3>
+          <span class="tags" data-rise><span class="tag">Design</span><span class="tag">UX</span></span>
           <p data-rise>A design plan for a chat platform.</p>
         </article>
       </div>

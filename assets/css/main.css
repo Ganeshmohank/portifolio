@@ -412,6 +412,8 @@ p { margin: 0; }
 }
 
 .row-text { color: var(--ink); }
+.tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.6rem; }
+.tag { padding: 0.15rem 0.65rem; border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius: 99px; font-size: 0.78rem; line-height: 1.5; color: var(--ink); background: color-mix(in srgb, var(--accent) 10%, transparent); }
 .row-meta { color: var(--ink-soft); font-size: 0.9em; font-variant-numeric: tabular-nums; }
 .row .arrow { align-self: start; margin-top: 0.55em; opacity: 0.55; transition: opacity 160ms ease, transform 200ms var(--ease-out); }
 
