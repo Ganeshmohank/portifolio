@@ -1,21 +1,21 @@
 {
-  "generation": 6,
-  "born": "2026-12-10T00:07:45.993Z",
+  "generation": 7,
+  "born": "2026-12-17T15:49:52.871Z",
   "trigger": {
     "type": "drift",
     "repos": []
   },
   "genes": {
-    "hue": 0.25,
+    "hue": 0.291,
     "spread": 0.82,
-    "lum": 0.629,
-    "flow": 0.678,
-    "speed": 0.402,
-    "curl": 0,
-    "grain": 1,
-    "trail": 0.888,
-    "width": 0.47,
-    "weight": 0.286
+    "lum": 0.65,
+    "flow": 0.733,
+    "speed": 0.225,
+    "curl": 0.172,
+    "grain": 0.389,
+    "trail": 1,
+    "width": 0.289,
+    "weight": 0.013
   },
   "fitness": {
     "total": 0.998,
@@ -342,6 +342,24 @@
         "trail": 0.888,
         "width": 0.47,
         "weight": 0.286
+      },
+      "trigger": "drift",
+      "fitness": 0.998
+    },
+    {
+      "generation": 7,
+      "born": "2026-12-17T15:49:52.871Z",
+      "genes": {
+        "hue": 0.291,
+        "spread": 0.82,
+        "lum": 0.65,
+        "flow": 0.733,
+        "speed": 0.225,
+        "curl": 0.172,
+        "grain": 0.389,
+        "trail": 1,
+        "width": 0.289,
+        "weight": 0.013
       },
       "trigger": "drift",
       "fitness": 0.998
